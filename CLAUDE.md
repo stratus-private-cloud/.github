@@ -324,9 +324,13 @@ Working:
   folders by date at `/photos/<year>/<month>/`, a read-only WebDAV mount of
   their own like `/playlists/`, serving the originals.
 - A music library at `/music`: artists, their albums with covers, and an album
-  page with a player per track, read from the tags. A track played to the end
-  counts through OpenSubsonic's own `scrobble`, called by htmx with the session;
-  with JavaScript off it plays uncounted. One track at a time, no follow-on.
+  page whose tracks play in a bar at the foot of the page, one after another to
+  the end of the album or the playlist, read from the tags. A track played to
+  the end counts through OpenSubsonic's own `scrobble`, called by htmx with the
+  session; with JavaScript off it plays uncounted. The system is told what is
+  playing, so a lock screen, a headset or a keyboard's media keys can skip it
+  (stratus-backend#618); iOS still stops at the end of each track
+  (stratus-backend#617).
 - **Music metadata from outside, opt-in** (stratus-backend#217):
   `STRATUS_MUSIC_LOOKUP=on` starts a paced background pass that asks
   MusicBrainz which record an album is, the Cover Art Archive for its front
