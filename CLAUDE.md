@@ -66,6 +66,7 @@ Repos in this workspace:
 | CardDAV | contacts | DAVx5, Thunderbird, iOS/macOS |
 | OpenSubsonic | music | Symfonium, Substreamer, DSub, Feishin |
 | HTTP range | direct video/audio streaming | any browser, VLC, mpv |
+| SFTP | the origin over SSH, opt-in | OpenSSH `sftp`, ChromeOS Files, WinSCP -- *untested with any* |
 | Web UI | login, browse, upload, download, rename and delete files; a month of a calendar and an address book, both read and written | any browser |
 | DLNA / UPnP-AV | TVs, set-top players | *later* |
 
@@ -310,6 +311,18 @@ Working:
   writes in one transaction, a search that ignores case, and sync by token
   through the same code the calendars use. DAVx5 has synced it both ways.
 
+- **And, opt-in, the same origin over SFTP** (stratus-backend#642):
+  `STRATUS_SFTP=on` opens a second port, `2222`, with the same password and
+  the same limit on failed logins -- the door for what speaks SSH and not
+  WebDAV, ChromeOS's Files app first among them, which is why it was decided
+  against on stratus-backend#44 and taken up again. `files/` is the tree, and
+  the generated collections are beside it (stratus-backend#644), read-only
+  but for a deletion in the trash, which a rename into `files/` restores and
+  a remove destroys. A write streams into `files.Service.Write` and has to be
+  in order, since a blob store cannot fill a hole. The host key is made the
+  first time and kept in the database, so it travels with the backup. Only
+  Go's own client has been pointed at it, in the test suite
+  (stratus-backend#643).
 - A folder on the machine's own disk, `STRATUS_INCOMING_DIR`, that empties
   itself into the library: the door for what speaks none of the protocols, a
   scanner on a share or an SD card copied in. It is swept on an interval and a
