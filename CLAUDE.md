@@ -66,7 +66,7 @@ Repos in this workspace:
 | CardDAV | contacts | DAVx5, Thunderbird, iOS/macOS |
 | OpenSubsonic | music | Symfonium, Substreamer, DSub, Feishin |
 | HTTP range | direct video/audio streaming | any browser, VLC, mpv |
-| SFTP | the origin over SSH, opt-in | OpenSSH `sftp`, ChromeOS Files, WinSCP -- *untested with any* |
+| SFTP | the origin over SSH, opt-in | OpenSSH `sftp`, ChromeOS Files, WinSCP -- *one real client tried by hand, the rest untested* |
 | Web UI | login, browse, upload, download, rename and delete files; a month of a calendar and an address book, both read and written | any browser |
 | DLNA / UPnP-AV | TVs, set-top players | *later* |
 
@@ -320,9 +320,10 @@ Working:
   but for a deletion in the trash, which a rename into `files/` restores and
   a remove destroys. A write streams into `files.Service.Write` and has to be
   in order, since a blob store cannot fill a hole. The host key is made the
-  first time and kept in the database, so it travels with the backup. Only
-  Go's own client has been pointed at it, in the test suite
-  (stratus-backend#643).
+  first time and kept in the database, so it travels with the backup. Go's
+  own client is the one in the test suite; a real one has been pointed at the
+  shipped image once, by hand, on Fly, where the port is a TCP service of its
+  own that a shared IPv4 does not carry (stratus-backend#643).
 - A folder on the machine's own disk, `STRATUS_INCOMING_DIR`, that empties
   itself into the library: the door for what speaks none of the protocols, a
   scanner on a share or an SD card copied in. It is swept on an interval and a
