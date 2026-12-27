@@ -192,8 +192,8 @@ Working:
 - A search box in the bar at the top, over the whole library, answering five
   shapes: a file or a folder by its **name** -- not its path, so a word in a
   folder finds the folder and not what is under it -- a track by its **title**,
-  an artist, an album, and a photograph by the camera that took it or the year
-  it was taken. Whole words, in the order they were typed, paged by a cursor;
+  an artist, an album, and a photograph by the camera that took it, the year
+  it was taken or the town and country it was taken in (stratus-backend#682). Whole words, in the order they were typed, paged by a cursor;
   no ranking and no half-words, because what is promised has to be what all
   three databases can do. A name is one line and not a discography: searching
   an artist answers the artist, which is why the track half matches titles
@@ -201,9 +201,9 @@ Working:
   GIN on PostgreSQL, a `FULLTEXT` key per column on MySQL, and FTS5 maintained
   by triggers on SQLite -- which is what taught the migration runner to carry a
   trigger body, because the alternative turned a subtree move from one
-  statement into two per row. What is not in it is a place: a photograph knows
-  where it was taken as two numbers, and turning those into "Lisbon" is a
-  service somewhere else. **Events and contacts are in it too**
+  statement into two per row. The town is named from a table built into the
+  binary, so nothing is asked of anybody, and has one spelling, GeoNames':
+  `lisbon` and not `lisboa`. **Events and contacts are in it too**
   (stratus-backend#449), matched in Go over what the services list rather
   than indexed by the engines -- a personal calendar is hundreds of objects --
   with the same whole words, and accents ignored as well. With faces on, so
