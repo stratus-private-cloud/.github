@@ -169,7 +169,8 @@ Working:
   reached -- and kept as derived blobs the same sweep collects.
 - A web UI at `/`: sign in, walk the tree, download a file, upload one, make a
   folder, rename and delete (several at once by ticking their rows, each still
-  a line of its own in the trash: stratus-backend#295), and ask any file what
+  a line of its own in the trash: stratus-backend#295), move the ticked rows
+  to another folder (stratus-backend#684), and ask any file what
   is known about it -- the file row's half and the indexer's, by kind, fetched when the button is pressed
   into a dialog titled with the file's name, and a page of its own without
   JavaScript. The upload streams into the blob store and replaces like a PUT
@@ -236,7 +237,7 @@ Working:
   written, so deleting still costs nothing and frees nothing -- and the page
   lists **deletions and not files**: a folder of a thousand photographs is one
   line, named by the folder, with a button to put it back and one to destroy
-  it now. Thirty days otherwise, swept by the same pass that collects orphan
+  it now, and one on the page to empty all of it. Thirty days otherwise, swept by the same pass that collects orphan
   blobs, which has to count the trashed keys as referenced so it does not eat
   them first. Restoring a name that has been taken since lands beside it
   rather than over it, and rebuilds the folders on the way. What does *not* go
