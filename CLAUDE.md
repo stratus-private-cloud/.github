@@ -188,7 +188,9 @@ Working:
   same-origin -- and Basic opens the UI, so a page can call the protocols
   instead of growing an API of its own. `/robots.txt` disallows the whole
   server and every page says `noindex`, which is worth having for the one URL
-  no login protects: a share link nobody else is meant to have.
+  no login protects: a share link nobody else is meant to have. A folder
+  downloads as one zip, stored and streamed, at its own address with `?zip`
+  -- for a session and for a link to it (stratus-backend#683).
 - A search box in the bar at the top, over the whole library, answering five
   shapes: a file or a folder by its **name** -- not its path, so a word in a
   folder finds the folder and not what is under it -- a track by its **title**,
