@@ -191,6 +191,15 @@ Working:
   no login protects: a share link nobody else is meant to have. A folder
   downloads as one zip, stored and streamed, at its own address with `?zip`
   -- for a session and for a link to it (stratus-backend#683).
+
+  **A share link is signed with a key the server keeps**
+  (stratus-backend#661): it was the password's alone, so anybody handed a
+  link could test passwords against it at home. Thirty-two random bytes in
+  the database go into it now, beside the credentials, so a password change
+  still withdraws every link. `stratus-app` mints its own links, for
+  sharing, casting and playing, and reads the key as `share-key`, a WebDAV
+  property of the origin answered only to whoever signs in and names it --
+  so an app older than 0.2.2 gets none of those from a server this new.
 - A search box in the bar at the top, over the whole library, answering five
   shapes: a file or a folder by its **name** -- not its path, so a word in a
   folder finds the folder and not what is under it -- a track by its **title**,
