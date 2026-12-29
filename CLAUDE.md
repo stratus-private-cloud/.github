@@ -344,11 +344,12 @@ Working:
   anything that fails stays on disk and is counted on `/status`. It goes
   through the same `files.Service.Write` a WebDAV `PUT` does, so what lands is
   a file like any other.
-- A photo gallery at `/gallery/photos`: every image, newest first by the
-  camera's date and grouped by month, read from the index rather than the tree,
-  with a viewer that steps to the photos either side. The same photos are
-  folders by date at `/photos/<year>/<month>/`, a read-only WebDAV mount of
-  their own like `/playlists/`, serving the originals.
+- A photo gallery at `/photos/`: every image, newest first by the camera's
+  date and grouped by month, read from the index rather than the tree, with a
+  viewer that steps to the photos either side. The same addresses are folders
+  by date, `/photos/<year>/<month>/`, a read-only WebDAV mount like
+  `/playlists/`, serving the originals. **Videos are the same at `/videos/`**
+  (stratus-backend#215), every one of them, and a video's page is the player.
 - A music library at `/music`: artists, their albums with covers, and an album
   page whose tracks play in a bar at the foot of the page, one after another to
   the end of the album or the playlist, read from the tags. A track played to
@@ -396,9 +397,6 @@ environment wins**: a variable that is set shows on the page and is not
 offered, so an install described in code runs on what it wrote. What opens the
 database and the store, the credentials and the import folder's path stay the
 environment's alone.
-
-Not written yet: the video half of the web UI's library, which follows the
-music.
 
 `stratus-app` backs up a camera roll on **both** platforms now
 (stratus-app#20). A Kotlin Multiplatform project with the decisions in shared
