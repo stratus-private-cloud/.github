@@ -74,7 +74,9 @@ Repos in this workspace:
 
 \* Finder needs WebDAV class 2 to mount read-write, so the server advertises it
 and the locks are real: exclusive write locks, `423` to whoever else writes,
-and an `If` header that is honoured down to its `ETag` conditions. They live in
+and an `If` header that is honoured down to its `ETag` conditions. A lock
+binds every way in -- the web UI, tus, SFTP and the import folder ask the same
+table before they write (stratus-backend#674). They live in
 the server's memory, so a restart forgets them -- a lock is a claim with a
 timeout measured in minutes, and a restart costs whoever held one a retry.
 
