@@ -8,7 +8,9 @@ that belongs to one of them. Each repo's own half -- its architecture, its
 configuration, its abstractions and its tech decisions -- lives in that repo's
 own `CLAUDE.md`, so that a change to the code and the paragraph describing it
 are the same pull request. Claude Code reads both, since it merges the file from
-every parent directory.
+every parent directory. The backend goes one step further and keeps each
+package's decisions in a `CLAUDE.md` beside its code, with the root one as the
+index (stratus-backend#675).
 
 Repos in this workspace:
 
