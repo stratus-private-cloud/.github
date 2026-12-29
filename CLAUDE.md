@@ -153,9 +153,10 @@ Working:
   was a release.
 - OpenSubsonic at `/rest/`, browsing by tag and by folder, search, the album
   lists a home screen is made of, streaming, cover art, stars and ratings on
-  songs, albums and artists, play counts from `scrobble`, and playlists -- over
-  both of the protocol's authentication schemes and sharing that same rate
-  limit. No real client has been pointed at it yet, so the README says so.
+  songs, albums and artists, play counts from `scrobble`, playlists, and the play
+  queue and bookmarks a client resumes from on another device
+  (stratus-backend#687) -- over both of the protocol's authentication schemes,
+  in the URL or in a form's body, and sharing that same rate limit. No real client has been pointed at it yet, so the README says so.
 - The same playlists as generated `.m3u8` files at `/playlists/`, a read-only
   WebDAV mount of their own so that nothing generated can collide with a file
   in the user's tree.
