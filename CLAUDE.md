@@ -403,6 +403,14 @@ offered, so an install described in code runs on what it wrote. What opens the
 database and the store, the credentials and the import folder's path stay the
 environment's alone.
 
+**The web UI is in English and in Spanish** (stratus-backend#738):
+`STRATUS_LANGUAGE`, on the Settings page like the rest, and left at `auto`
+each browser gets the one it asks for, so a share link is read in the
+visitor's language and not the owner's. The English sentence is the key and
+a catalogue per language maps it, stdlib only, with a test that reads every
+sentence out of the source so a page cannot end up half translated. What a
+protocol answers and the log stay English, and a name is never translated.
+
 `stratus-app` backs up a camera roll on **both** platforms now
 (stratus-app#20). A Kotlin Multiplatform project with the decisions in shared
 code and the platform layer as thin as it can be made, a WebDAV client proved
